@@ -3,44 +3,55 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Simar Saini · Data Analysis & Machine Learning</title>
 <meta name="description" content="Explore Simar Saini’s machine learning projects in sentiment analysis, news classification and computer vision. Run all three in your browser.">
-<meta name="theme-color" content="#b3dcff"><link rel="icon" href="bloom.svg"><link rel="stylesheet" href="style.css">
-<script defer src="garden.js"></script><script defer src="labs.js"></script></head>
+<script>try{if(localStorage.getItem('simar-theme')==='night')document.documentElement.dataset.theme='night'}catch{}</script>
+<meta name="theme-color" content="#b3dcff"><link rel="icon" href="bloom.svg"><link rel="stylesheet" href="style.css?v=2">
+<script defer src="garden.js?v=2"></script><script defer src="labs.js"></script></head>
 <body id="top">
-<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><filter id="skyBlend" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  -2 -4 -4 10 0"/></filter></defs></svg>
+
 <div class="sky">
-<div class="haze"></div>
+<div class="dusk"></div><div class="haze"></div><div class="stars" aria-hidden="true"></div>
 <header><a class="logo" href="#top"><img src="bloom.svg" width="34" height="34" alt="">Simar.</a>
 <nav><a href="#projects">Projects</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
-<a class="outline" href="Simar-Saini-Resume.pdf" download>Résumé <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2v13m-5-5 5 5 5-5M4 15v6h16v-6"/></svg></a></header>
+<div class="tools"><button class="theme" aria-label="Night mode" aria-pressed="false" title="Switch to night">
+<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true">
+<g class="moon"><path d="M21 13a9 9 0 1 1-10-10 7 7 0 0 0 10 10Z"/><path d="M18 2v5m-2.5-2.5h5"/></g>
+<g class="sun"><circle cx="12" cy="12" r="4"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2m0-16-2 2M6 18l-2 2"/></g></svg></button>
+<a class="outline" href="Simar-Saini-Resume.pdf" download>Résumé <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2v13m-5-5 5 5 5-5M4 15v6h16v-6"/></svg></a></div></header>
 <section class="intro">
-<div class="copy"><div class="eyebrow">Data analysis & machine learning</div>
+<div class="copy"><div class="eyebrow"><span></span>Data analysis & machine learning</div>
 <h1>Simar <em>Saini</em></h1>
-<p>I build tools that read movie reviews, spot patterns in news articles and recognize objects in photos.</p>
+<p>I’m a final-year AI and machine learning student in Punjab. I build tools that make sense of text and images.</p>
 <div class="links"><a class="button" href="#projects">Explore projects</a><a class="underline" href="#contact">Get in touch</a></div></div>
-<div class="portrait"><img width="500" height="500" src="simar.png" alt="Simar Saini wearing a blue turtleneck and black blazer"></div>
+<div class="portrait">
+<div class="arch"><img width="500" height="500" src="simar.png" alt="Simar Saini wearing a blue turtleneck and black blazer"></div>
+<svg class="sprig" viewBox="0 0 150 230" aria-hidden="true">
+<path d="M15 220Q126 159 104 24M84 145Q96 108 57 80M66 174Q103 165 135 110" fill="none" stroke="currentColor" stroke-width="3"/>
+<path fill="currentColor" d="M103 93Q131 85 137 53Q108 62 103 93M104 70Q82 63 77 31Q100 36 104 70M84 128Q73 101 40 106Q56 131 84 128M94 163Q126 145 146 161Q119 177 94 163M47 196Q67 158 43 138Q29 161 47 196M48 196Q79 176 111 194Q88 213 48 196"/>
+<image href="bloom.svg" x="82" y="2" width="44" height="44"/><image href="bloom.svg" x="25" y="44" width="60" height="60"/><image href="bloom.svg" x="112" y="82" width="38" height="38"/></svg>
+<svg class="glints" viewBox="0 0 92 105" fill="currentColor" aria-hidden="true"><path d="M35 18Q38 59 68 60Q38 62 35 103Q33 62 2 60Q33 59 35 18M72 1Q73 23 91 24Q73 25 72 47Q70 25 54 24Q70 23 72 1"/></svg></div>
 </section>
 <canvas id="garden" aria-hidden="true"></canvas></div>
 <main>
 <section id="projects">
-<div class="head"><h2>Selected <em>projects</em></h2><p>Try a sample or use your own data. Your text and images stay in your browser.</p></div>
+<div class="head"><h2>Selected <em>projects</em></h2><p>Try the models with a sample or your own data. Your text and photos stay in your browser.</p></div>
 <div class="cards">
 <article><button class="art peach" aria-label="Try movie review sentiment" data-id="0"><svg viewBox="0 0 400 290" aria-hidden="true">
 <g transform="rotate(12 230 145)"><rect x="95" y="90" width="230" height="118" rx="10" fill="#de5542"/><path d="M113 103h192v91H113z" fill="none" stroke="#ffc698" stroke-width="2"/></g>
 <g transform="rotate(-12 200 145)"><path d="M78 79H322V125a17 17 0 0 0 0 34V205H78V159a17 17 0 0 0 0-34Z" fill="#fff1cd" stroke="#502a3b" stroke-width="2"/><path d="M250 80v125" fill="none" stroke="#b55139" stroke-width="2" stroke-dasharray="4 5"/><text x="164" y="119" text-anchor="middle" font-size="14" letter-spacing="4">CINEMA</text><text x="164" y="157" text-anchor="middle" font-size="30" fill="#dc5136">★★★★★</text><text x="164" y="183" text-anchor="middle" font-size="12" letter-spacing="3">ADMIT ONE</text><path d="M271 102v78m5-78v78m10-78v78m4-78v78m6-78v78" stroke="#38223a" stroke-width="3"/></g></svg></button>
 <div class="tag">NLP · DistilBERT</div><h3>Movie review sentiment</h3><p>Does a review sound positive or negative? I fine-tuned DistilBERT on IMDb reviews. It classified 1,719 of 2,000 held-out reviews correctly.</p>
-<div class="links"><button class="button" data-id="0">Run project</button><a class="underline" href="https://github.com/simar2501/sentiment-analysis-bert">GitHub</a></div></article>
+<div class="links"><button class="button" data-id="0"><i aria-hidden="true"></i>Run project</button><a class="underline" href="https://github.com/simar2501/sentiment-analysis-bert">GitHub</a></div></article>
 <article><button class="art lavender" aria-label="Try news classification" data-id="1"><svg viewBox="0 0 400 290" aria-hidden="true">
 <g transform="rotate(-8 200 145)"><rect x="106" y="58" width="200" height="189" rx="5" fill="#726aba"/><rect x="94" y="45" width="200" height="189" rx="5" fill="#fffaf0" stroke="#242350" stroke-width="2"/><text x="194" y="87" text-anchor="middle" font-family="Georgia" font-size="34" font-weight="bold">The Daily</text><path d="M110 98h168m-168 5h168m-168 18h75m-75 10h75m-75 10h75m-75 10h75m-75 10h75m-75 10h75m-75 17h165m-165 10h165m-165 10h130" stroke="#3a3661" stroke-width="3"/><path d="M195 115h80v60h-80z" fill="#afa3ee"/></g>
 <path d="m265 177 48 48" stroke="#372c68" stroke-linecap="round" stroke-width="17"/><circle cx="240" cy="150" r="48" fill="#e0f5ff" fill-opacity=".85" stroke="#372c68" stroke-width="9"/><path d="m220 151 14 13 26-30" fill="none" stroke="#6654af" stroke-width="7"/></svg></button>
 <div class="tag">Team project · Machine learning</div><h3>News classification</h3><p>I cleaned over 70,000 articles and helped deploy our team’s classifier. It reached 95.27% accuracy on held-out data. It recognizes writing patterns and cannot verify facts.</p>
-<div class="links"><button class="button" data-id="1">Run project</button><a class="underline" href="https://github.com/simar2501/fake-news-detection">GitHub</a></div></article>
+<div class="links"><button class="button" data-id="1"><i aria-hidden="true"></i>Run project</button><a class="underline" href="https://github.com/simar2501/fake-news-detection">GitHub</a></div></article>
 <article><button class="art mint" aria-label="Try object detection" data-id="2"><svg viewBox="0 0 400 290" aria-hidden="true">
 <g transform="rotate(7 200 145)"><rect x="108" y="76" width="45" height="22" rx="6" fill="#235150"/><path d="M154 99l16-34h65l18 34" fill="#fff3d4" stroke="#153944" stroke-width="3"/><rect x="80" y="90" width="240" height="143" rx="19" fill="#fff4db" stroke="#163a45" stroke-width="3"/><path d="M81 123h238v82H81z" fill="#449b89"/><circle cx="201" cy="161" r="61" fill="#f6ce81" stroke="#173b44" stroke-width="3"/><circle cx="201" cy="161" r="49" fill="#153745"/><circle cx="201" cy="161" r="34" fill="#32637a"/><circle cx="187" cy="148" r="11" fill="#c5f1eb"/><circle cx="286" cy="108" r="7" fill="#e66c50"/></g><path d="M55 82V48h36m218 0h36v34M55 208v34h36m218 0h36v-34" fill="none" stroke="#174747" stroke-width="4"/></svg></button>
 <div class="tag">Computer vision · OpenCV</div><h3>Object detection</h3><p>Find and label objects in a photo. I adjusted the confidence thresholds for individual classes to reduce false detections across 20 categories.</p>
-<div class="links"><button class="button" data-id="2">Run project</button><a class="underline" href="https://github.com/simar2501/object-detection-opencv">GitHub</a></div></article>
+<div class="links"><button class="button" data-id="2"><i aria-hidden="true"></i>Run project</button><a class="underline" href="https://github.com/simar2501/object-detection-opencv">GitHub</a></div></article>
 </div></section>
 <section id="about"><div><img src="bloom.svg" width="49" height="49" alt=""><h2>About <em>me</em></h2>
-<p>I’m a final-year computer science student at Chandigarh University in Punjab, specializing in AI and machine learning.</p><p>On our news classification project, I turned our experiments into a research paper and a 60-page project report. I also volunteered with the National Service Scheme on community initiatives in 2024 and 2025.</p></div>
+<p>I’m a final-year computer science student at Chandigarh University in Punjab, specializing in AI and machine learning.</p><p>On our news classification project, I turned our experiments into a research paper and a project report of over 60 pages. I also volunteered with the National Service Scheme on community initiatives in 2024 and 2025.</p></div>
 <dl><dt>Education</dt><dd>B.E. in Computer Science and Engineering (AI/ML)<br>Chandigarh University · 7.94/10 CGPA</dd><dt>Tools I use</dt><dd>Python, pandas, NumPy, Matplotlib, PyTorch, OpenCV, Flask and basic SQL</dd><dt>Coursework & certificates</dt><dd>Machine Learning with Python · IBM / Coursera<br>Design Thinking and Creativity for Innovation · LinkedIn</dd></dl></section>
 </main>
 <footer id="contact"><h2>Let’s <em>connect.</em></h2><p>For opportunities in data analysis, machine learning or business development, email me at</p><a class="mail underline" href="mailto:sainisimar81@gmail.com">sainisimar81@gmail.com</a>

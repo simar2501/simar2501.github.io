@@ -25,19 +25,19 @@ function setup(){
  w=canvas.clientWidth;h=canvas.clientHeight
  let dpr=Math.min(devicePixelRatio,2);canvas.width=w*dpr;canvas.height=h*dpr;ctx.setTransform(dpr,0,0,dpr,0,0)
  blooms=[];seed=521
- for(let i=0;i<Math.max(95,w/7);i++){
+ for(let i=0;i<Math.max(67,w/10);i++){
   const u=rand(),x=u*w,edge=Math.pow(Math.abs(2*u-1),5)
-  const cap=h*(.098+edge*.21+(u>.52?.085:0))
+  const cap=Math.min(h*.16,138)*(.28+edge*.76)
   const layer=rand()
-  blooms.push({x,y:h-cap*rand()*(1-layer*.6),r:(7+rand()*15+layer*19)*Math.min(1,w/770+.3),t:rand()*6,lean:(rand()-.5)*85,k:Math.floor(rand()*5),layer})
+  blooms.push({x,y:h-cap*rand()*(1-layer*.6),r:(6+rand()*11+layer*12)*Math.min(1,w/770+.3),t:rand()*6,lean:(rand()-.5)*85,k:Math.floor(rand()*5),layer})
  }
  blooms.sort((a,b)=>a.layer-b.layer)
  render(0)
 }
 function render(t){
  ctx.clearRect(0,0,w,h)
- const g=ctx.createLinearGradient(0,h*.88,0,h)
- g.addColorStop(0,'#78a68000');g.addColorStop(1,'#356d5c');ctx.fillStyle=g;ctx.fillRect(0,h*.88,w,h)
+ const g=ctx.createLinearGradient(0,h*.935,0,h)
+ g.addColorStop(0,'#78a68000');g.addColorStop(1,'#356d5c');ctx.fillStyle=g;ctx.fillRect(0,h*.935,w,h)
  for(const b of blooms){
   const {y,r,lean,k,layer}=b
   const delta=b.x-drift
@@ -75,3 +75,31 @@ document.querySelectorAll('.art').forEach(el=>{
  el.onpointerleave=()=>el.removeAttribute('style')
 })
 new ResizeObserver(setup).observe(hero);setup();loop(0)
+const themeButton=document.querySelector('.theme')
+function setNight(isNight){
+ document.documentElement.dataset.theme=isNight?'night':'day'
+ themeButton.setAttribute('aria-pressed',String(isNight))
+ themeButton.title=isNight?'Switch to day':'Switch to night'
+ document.querySelector('meta[name=theme-color]').content=isNight?'#101630':'#a9d9ff'
+}
+themeButton.onclick=()=>{
+ setNight(document.documentElement.dataset.theme!=='night')
+ try{localStorage.setItem('simar-theme',document.documentElement.dataset.theme)}catch{}
+}
+setNight(document.documentElement.dataset.theme==='night')
+const stars=document.querySelector('.stars')
+for(let i=0;i<128;i++){
+ const star=document.createElement('b'),size=1+Math.random()**3*2.6
+ Object.assign(star.style,{left:Math.random()*100+'%',top:Math.random()*100+'%',width:size+'px',height:size+'px',animationDelay:-Math.random()*6+'s'})
+ stars.append(star)
+}
+document.querySelectorAll('.art').forEach(el=>el.addEventListener('pointermove',e=>{
+ if(still.matches)return
+ const r=el.getBoundingClientRect()
+ el.style.setProperty('--gx',e.clientX-r.left+'px')
+ el.style.setProperty('--gy',e.clientY-r.top+'px')
+}))
+const entrance=new IntersectionObserver(events=>events.forEach(event=>{
+ if(event.isIntersecting){event.target.classList.add('in');entrance.unobserve(event.target)}
+}))
+document.querySelectorAll('article,#about>div,footer h2').forEach(el=>entrance.observe(el))
